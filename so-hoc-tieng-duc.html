@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ học Tiếng Đức · Menschen A1.1</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-soft: #fef3c7;
+      --der-bg: #dbeafe; --der-fg: #1d4ed8; --der-bd: #93c5fd;
+      --die-bg: #ffe4e6; --die-fg: #be123c; --die-bd: #fda4af;
+      --das-bg: #dcfce7; --das-fg: #15803d; --das-bd: #86efac;
+      --pl-bg: #f3e8ff;  --pl-fg: #7e22ce;  --pl-bd: #d8b4fe;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, #111827 0%, #1f2937 65%, #374151 100%);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid #f59e0b;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .brand-tag {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: #fff;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .voice-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .voice-select option { color: #0f172a; background: #ffffff; }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Nav Bar */
+    .nav-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .course-tabs, .lesson-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .lesson-tabs {
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 12px;
+    }
+    .btn-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s;
+      font-family: inherit;
+    }
+    .btn-pill:hover { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+    .btn-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #ffedd5 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .hero-banner h1 {
+      margin-top: 8px;
+      font-size: 1.55rem;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .hero-banner .sub-title {
+      font-size: 1.02rem;
+      color: #b45309;
+      font-weight: 600;
+    }
+    .hero-banner p {
+      margin-top: 8px;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .sidebar-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 76px;
+    }
+    @media (max-width: 860px) {
+      .sidebar-nav {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: #fffbeb; color: #b45309; }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Content Panel */
+    .content-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      min-height: 460px;
+    }
+
+    /* Buttons & Badges */
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-audio:hover { background: #fef3c7; border-color: #f59e0b; transform: scale(1.06); }
+    .btn-action {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn-action:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-text-sm {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-text-sm:hover { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+
+    /* Artikel Gender Badges */
+    .art-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      text-transform: lowercase;
+    }
+    .art-der { background: var(--der-bg); color: var(--der-fg); border-color: var(--der-bd); }
+    .art-die { background: var(--die-bg); color: var(--die-fg); border-color: var(--die-bd); }
+    .art-das { background: var(--das-bg); color: var(--das-fg); border-color: var(--das-bd); }
+    .art-pl  { background: var(--pl-bg);  color: var(--pl-fg);  border-color: var(--pl-bd); }
+    .art-none { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    /* Cards & Tables */
+    .section-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .formula-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #92400e;
+      margin: 10px 0 12px;
+      font-size: 0.94rem;
+    }
+    .de-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .de-table th, .de-table td {
+      border: 1px solid #e2e8f0;
+      padding: 9px 12px;
+      text-align: left;
+    }
+    .de-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .de-table tr:nth-child(even) { background: #f8fafc; }
+
+    /* Alphabet Grid */
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .alpha-tile {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .alpha-tile:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: translateY(-2px);
+    }
+    .alpha-tile.special {
+      border-color: #fb7185;
+      background: #fff1f2;
+    }
+
+    /* Special Char Keypad (ä ö ü ß) */
+    .umlaut-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .umlaut-key {
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #0f172a;
+      transition: all 0.12s;
+    }
+    .umlaut-key:hover { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 13px;
+    }
+    .vocab-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .vocab-card:hover { border-color: #fcd34d; }
+    .vocab-card.is-known { border-color: #86efac; background: #f0fdf4; }
+
+    /* Flashcard */
+    .fc-stage { max-width: 560px; margin: 10px auto; text-align: center; }
+    .fc-card {
+      min-height: 260px;
+      border-radius: 18px;
+      border: 2px solid #fcd34d;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.1);
+      user-select: none;
+      transition: transform 0.18s;
+    }
+    .fc-card:hover { transform: translateY(-2px); }
+    .fc-card.flipped {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #86efac;
+    }
+
+    /* Quiz Options */
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 15px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #f59e0b; background: #fffbeb; }
+    .opt-btn.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; font-weight: 700; }
+
+    /* Der/Die/Das Game */
+    .gender-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .gender-choice {
+      padding: 16px 10px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.14s, box-shadow 0.14s;
+      font-family: inherit;
+    }
+    .gender-choice:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1); }
+    .gender-choice.btn-der { background: var(--der-bg); color: var(--der-fg); border-color: var(--der-bd); }
+    .gender-choice.btn-die { background: var(--die-bg); color: var(--die-fg); border-color: var(--die-bd); }
+    .gender-choice.btn-das { background: var(--das-bg); color: var(--das-fg); border-color: var(--das-bd); }
+
+    /* Highlight Toolbar & Marks */
+    .user-highlight { border-radius: 4px; padding: 0 2px; cursor: pointer; }
+    .user-highlight.hl-yellow { background: #fef08a; }
+    .user-highlight.hl-green  { background: #bbf7d0; }
+    .user-highlight.hl-pink   { background: #fbcfe8; }
+    #hlToolbar {
+      position: fixed;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      z-index: 999;
+    }
+    .hl-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+    }
+    #toastBox {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <span>🇩🇪</span>
+      <span>Sổ học Tiếng Đức</span>
+      <span class="brand-tag">MENSCHEN A1.1</span>
+    </div>
+    <div class="header-controls">
+      <label for="voiceSelect" style="font-size:0.82rem; color:#cbd5e1;">Giọng Đức (de-DE):</label>
+      <select id="voiceSelect" class="voice-select" style="max-width:210px;">
+        <option value="">Đang tìm giọng tiếng Đức...</option>
+      </select>
+      <label for="speedSelect" style="font-size:0.82rem; color:#cbd5e1;">Tốc độ:</label>
+      <select id="speedSelect" class="voice-select">
+        <option value="0.72">Chậm (0.72x)</option>
+        <option value="0.88" selected>Tự nhiên (0.88x)</option>
+        <option value="1.0">Chuẩn (1.0x)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Navigation -->
+    <div class="nav-bar">
+      <div class="course-tabs">
+        <button class="btn-pill active" id="btnNavCourse">📘 Menschen A1.1</button>
+        <button class="btn-pill" id="btnNavGenderGame" style="background:#eff6ff; border-color:#60a5fa; color:#1d4ed8;">🎨 Game Der / Die / Das</button>
+        <button class="btn-pill" id="btnNavAllGrammar" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">📚 Sổ Tổng hợp Ngữ pháp</button>
+        <button class="btn-pill" id="btnNavNotes" style="background:#ede9fe; border-color:#8b5cf6; color:#5b21b6;">📝 Sổ tay & Highlight (<span id="notesBadge">0</span>)</button>
+      </div>
+      <div class="lesson-tabs" id="lessonTabsContainer"></div>
+    </div>
+
+    <!-- VIEW 1: LESSON VIEW -->
+    <div id="lessonView">
+      <section class="hero-banner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="hero-badge" id="heroBadge">MENSCHEN A1.1</span>
+            <h1>
+              <span id="heroTitleDe"></span>
+              <span class="sub-title" id="heroTitleVi"></span>
+            </h1>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:0.78rem; align-items:center;">
+            <span class="art-badge art-der">der (đực)</span>
+            <span class="art-badge art-die">die (cái)</span>
+            <span class="art-badge art-das">das (trung)</span>
+            <span class="art-badge art-pl">die (Pl.)</span>
+          </div>
+        </div>
+        <p id="heroSummary"></p>
+      </section>
+
+      <div class="main-grid">
+        <aside class="sidebar-nav" id="sidebarNav">
+          <button class="tab-btn active" data-tab="grammar"><span>📘</span><span>Ngữ pháp & Phát âm</span></button>
+          <button class="tab-btn" data-tab="vocabulary"><span>🗂️</span><span>Từ vựng & Flashcard</span></button>
+          <button class="tab-btn" data-tab="dialogue"><span>🎧</span><span>Hội thoại & Nghe</span></button>
+          <button class="tab-btn" data-tab="speaking"><span>🗣️</span><span>Mẫu câu Luyện nói</span></button>
+          <button class="tab-btn" data-tab="reading"><span>📖</span><span>Đọc hiểu (Lesen)</span></button>
+          <button class="tab-btn" data-tab="writing"><span>✍️</span><span>Luyện viết (Schreiben)</span></button>
+        </aside>
+
+        <section class="content-panel" id="lessonContentPanel"></section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: DER / DIE / DAS GAME -->
+    <div id="genderGameView" style="display:none;"></div>
+
+    <!-- VIEW 3: ALL GRAMMAR COMPENDIUM -->
+    <div id="allGrammarView" style="display:none;"></div>
+
+    <!-- VIEW 4: MY NOTES & HIGHLIGHTS -->
+    <div id="myNotesView" style="display:none;"></div>
+  </main>
+
+  <!-- Floating Highlight Toolbar -->
+  <div id="hlToolbar">
+    <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">LƯU:</span>
+    <div class="hl-dot" style="background:#fde047;" onclick="saveSelectionHighlight('yellow')" title="Highlight Vàng"></div>
+    <div class="hl-dot" style="background:#86efac;" onclick="saveSelectionHighlight('green')" title="Highlight Xanh"></div>
+    <div class="hl-dot" style="background:#f9a8d4;" onclick="saveSelectionHighlight('pink')" title="Highlight Hồng"></div>
+    <button class="btn-text-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="speakSelectedText()">🔊 Nghe</button>
+    <button class="btn-text-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="saveSelectionWithNote()">📝 Ghi chú</button>
+    <button style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:1rem;" onclick="hideHlToolbar()">✕</button>
+  </div>
+
+  <div id="toastBox"></div>
+
+  <!-- Data -->
+  <script src="german-data.js"></script>
+
+  <!-- App Logic -->
+  <script>
+    const state = {
+      courseId: 'menschen_a11',
+      lessonId: '0',
+      activeView: 'lesson', // 'lesson' | 'gender-game' | 'all-grammar' | 'notes'
+      activeTab: 'grammar',
+      vocabMode: 'list', // 'list' | 'flashcard' | 'quiz'
+      vocabSearch: '',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcReverse: false,
+      fcOnlyUnlearned: false,
+      fcOrder: null,
+      quizType: 'mixed', // 'mixed' | 'de2vi' | 'vi2de' | 'listen'
+      quizQuestions: [],
+      quizAnswers: {},
+      dialogueIdx: 0,
+      showDialogueVi: true,
+      showReadingVi: false,
+      knownWords: JSON.parse(localStorage.getItem('german_known_words') || '{}'),
+      highlights: JSON.parse(localStorage.getItem('german_user_highlights') || '[]'),
+      notesFilter: 'all',
+      selectedText: '',
+      lastFocusedInputId: null,
+      genderGame: {
+        pool: [],
+        index: 0,
+        score: 0,
+        total: 0,
+        streak: 0,
+        bestStreak: Number(localStorage.getItem('german_gender_best_streak') || '0'),
+        answered: null
+      }
+    };
+
+    const deVoices = [];
+    let selectedVoice = null;
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(box._t);
+      box._t = setTimeout(() => { box.style.display = 'none'; }, 2400);
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* ==================== GERMAN TTS (de-DE) ==================== */
+    function loadGermanVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const german = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+      deVoices.length = 0;
+      german.sort((a, b) => {
+        const score = v => (v.name.includes('Natural') || v.name.includes('Neural') ? 3 : 0) + (v.name.includes('Katja') || v.name.includes('Conrad') || v.name.includes('Google') ? 2 : 0) + (v.lang === 'de-DE' ? 1 : 0);
+        return score(b) - score(a);
+      });
+      deVoices.push(...german);
+
+      const sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+      if (deVoices.length === 0) {
+        sel.innerHTML = '<option value="">Mặc định trình duyệt (de-DE)</option>';
+        return;
+      }
+      sel.innerHTML = deVoices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+      selectedVoice = deVoices[0];
+      sel.onchange = () => { selectedVoice = deVoices[Number(sel.value)] || deVoices[0]; };
+    }
+
+    if ('speechSynthesis' in window) {
+      loadGermanVoices();
+      window.speechSynthesis.onvoiceschanged = loadGermanVoices;
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakDe(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      if (selectedVoice) u.voice = selectedVoice;
+      const speedEl = document.getElementById('speedSelect');
+      u.rate = speedEl ? Number(speedEl.value) : 0.88;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakDialogueSequence(lines) {
+      if (!lines || !lines.length || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const speedEl = document.getElementById('speedSelect');
+      const rate = speedEl ? Number(speedEl.value) : 0.88;
+      lines.forEach(line => {
+        const u = new SpeechSynthesisUtterance(line.de);
+        u.lang = 'de-DE';
+        if (selectedVoice) u.voice = selectedVoice;
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    /* ==================== SPECIAL CHAR INSERT (ä ö ü ß) ==================== */
+    function renderUmlautBar(targetInputId) {
+      const chars = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
+      return `
+        <div class="umlaut-bar">
+          <span style="font-size:0.78rem; color:#64748b; font-weight:700;">Chèn nhanh ký tự Đức:</span>
+          ${chars.map(ch => `<button type="button" class="umlaut-key" onclick="insertGermanChar('${targetInputId}', '${ch}')">${ch}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function insertGermanChar(inputId, ch) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const start = el.selectionStart || el.value.length;
+      const end = el.selectionEnd || el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      el.focus();
+      el.setSelectionRange(start + ch.length, start + ch.length);
+    }
+
+    /* ==================== DATA HELPERS ==================== */
+    function getCourse() {
+      return window.GERMAN_COURSES[state.courseId];
+    }
+
+    function getCurrentLesson() {
+      const c = getCourse();
+      return c && c.lessons ? (c.lessons[state.lessonId] || c.lessons['0']) : null;
+    }
+
+    function getLessonWords(lesson) {
+      const out = [];
+      if (!lesson || !lesson.vocabulary) return out;
+      lesson.vocabulary.forEach(cat => {
+        (cat.words || []).forEach(w => out.push({ ...w, category: cat.category }));
+      });
+      return out;
+    }
+
+    function getAllNounsWithArticle() {
+      const c = getCourse();
+      const out = [];
+      if (!c || !c.lessons) return out;
+      Object.values(c.lessons).forEach(lesson => {
+        getLessonWords(lesson).forEach(w => {
+          if (w.article === 'der' || w.article === 'die' || w.article === 'das') {
+            out.push({ ...w, lessonId: lesson.id, lessonTitle: lesson.titleDe });
+          }
+        });
+      });
+      return out;
+    }
+
+    function getArticleClass(art) {
+      if (art === 'der') return 'art-der';
+      if (art === 'die') return 'art-die';
+      if (art === 'das') return 'art-das';
+      return 'art-none';
+    }
+
+    function saveKnownWords() {
+      localStorage.setItem('german_known_words', JSON.stringify(state.knownWords));
+    }
+
+    function updateNotesBadge() {
+      const b = document.getElementById('notesBadge');
+      if (b) b.textContent = state.highlights.length;
+    }
+
+    /* ==================== NAVIGATION & URL ==================== */
+    function initURL() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('lesson')) state.lessonId = p.get('lesson');
+      if (p.get('tab')) state.activeTab = p.get('tab');
+      if (p.get('view')) state.activeView = p.get('view');
+    }
+
+    function syncURL() {
+      const u = new URL(window.location);
+      u.searchParams.set('view', state.activeView);
+      if (state.activeView === 'lesson') {
+        u.searchParams.set('lesson', state.lessonId);
+        u.searchParams.set('tab', state.activeTab);
+      } else {
+        u.searchParams.delete('lesson');
+        u.searchParams.delete('tab');
+      }
+      window.history.replaceState({}, '', u);
+    }
+
+    function switchView(viewName) {
+      stopSpeaking();
+      state.activeView = viewName;
+      document.getElementById('lessonView').style.display = viewName === 'lesson' ? 'block' : 'none';
+      document.getElementById('lessonTabsContainer').style.display = viewName === 'lesson' ? 'flex' : 'none';
+      document.getElementById('genderGameView').style.display = viewName === 'gender-game' ? 'block' : 'none';
+      document.getElementById('allGrammarView').style.display = viewName === 'all-grammar' ? 'block' : 'none';
+      document.getElementById('myNotesView').style.display = viewName === 'notes' ? 'block' : 'none';
+
+      // Nav button states
+      const setBtn = (id, active, onBg, onFg, offBg, offFg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('active', active);
+        if (onBg) {
+          el.style.background = active ? onBg : offBg;
+          el.style.color = active ? onFg : offFg;
+        }
+      };
+      setBtn('btnNavCourse', viewName === 'lesson');
+      setBtn('btnNavGenderGame', viewName === 'gender-game', '#2563eb', '#fff', '#eff6ff', '#1d4ed8');
+      setBtn('btnNavAllGrammar', viewName === 'all-grammar', '#d97706', '#fff', '#fef3c7', '#92400e');
+      setBtn('btnNavNotes', viewName === 'notes', '#7c3aed', '#fff', '#ede9fe', '#5b21b6');
+
+      if (viewName === 'lesson') renderLessonView();
+      else if (viewName === 'gender-game') renderGenderGame();
+      else if (viewName === 'all-grammar') renderAllGrammarView();
+      else if (viewName === 'notes') renderNotesView();
+
+      syncURL();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLessonTabs() {
+      const c = getCourse();
+      const wrap = document.getElementById('lessonTabsContainer');
+      if (!c || !wrap) return;
+      const lessons = Object.values(c.lessons);
+      wrap.innerHTML = lessons.map(l => `
+        <button class="btn-pill ${l.id === state.lessonId ? 'active' : ''}" onclick="selectLesson('${l.id}')">
+          ${l.id === '0' ? '🔤 Lektion 0: Phát âm' : `Lektion ${l.id}: ${l.titleDe.split(' ')[0]}...`}
+        </button>
+      `).join('') + `
+        <button class="btn-text-sm" style="margin-left:auto; border-style:dashed;" onclick="showRoadmapModal()">🗺️ Lộ trình 12 bài A1.1</button>
+      `;
+    }
+
+    function selectLesson(lessonId) {
+      stopSpeaking();
+      state.lessonId = lessonId;
+      state.vocabMode = 'list';
+      state.vocabSearch = '';
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.fcOrder = null;
+      state.quizQuestions = [];
+      state.quizAnswers = {};
+      state.dialogueIdx = 0;
+      state.showReadingVi = false;
+      renderLessonView();
+      syncURL();
+    }
+
+    function showRoadmapModal() {
+      const c = getCourse();
+      const items = (c.roadmap || []).map(r => `${r.status === 'ready' ? '✅' : '🔜'} ${r.title}`).join('\n');
+      alert('LỘ TRÌNH GIÁO TRÌNH MENSCHEN A1.1 (12 LEKTIONEN):\n\n' + items + '\n\n(Bạn có thể yêu cầu bổ sung tiếp Lektion 4, 5, 6... bất cứ lúc nào!)');
+    }
+
+    /* ==================== RENDER LESSON VIEW ==================== */
+    function renderLessonView() {
+      renderLessonTabs();
+      const lesson = getCurrentLesson();
+      if (!lesson) return;
+
+      document.getElementById('heroBadge').textContent = `MENSCHEN A1.1 · ${lesson.module}`;
+      document.getElementById('heroTitleDe').textContent = lesson.titleDe;
+      document.getElementById('heroTitleVi').textContent = `— ${lesson.titleVi}`;
+      document.getElementById('heroSummary').textContent = `${lesson.topic} · ${lesson.summary}`;
+
+      document.querySelectorAll('#sidebarNav .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        btn.onclick = () => {
+          stopSpeaking();
+          state.activeTab = btn.dataset.tab;
+          renderLessonView();
+          syncURL();
+        };
+      });
+
+      const panel = document.getElementById('lessonContentPanel');
+      if (state.activeTab === 'grammar') renderGrammarTab(panel, lesson);
+      else if (state.activeTab === 'vocabulary') renderVocabularyTab(panel, lesson);
+      else if (state.activeTab === 'dialogue') renderDialogueTab(panel, lesson);
+      else if (state.activeTab === 'speaking') renderSpeakingTab(panel, lesson);
+      else if (state.activeTab === 'reading') renderReadingTab(panel, lesson);
+      else if (state.activeTab === 'writing') renderWritingTab(panel, lesson);
+    }
+
+    /* ==================== TAB 1: GRAMMAR & PRONUNCIATION ==================== */
+    function renderGrammarTab(panel, lesson) {
+      let html = '';
+
+      // Special Pronunciation interactive board for Lektion 0
+      if (lesson.isPronunciationLesson) {
+        html += `
+          <div class="section-card" style="border-color:#fcd34d; background:#fffef7;">
+            <h3 style="font-size:1.18rem; color:#0f172a; margin-bottom:6px;">🔤 1. Bảng 30 chữ cái Tiếng Đức (Bấm vào từng ô để nghe phát âm!)</h3>
+            <p style="font-size:0.88rem; color:#64748b;">26 chữ cái Latin + 4 ký tự đặc biệt màu hồng (<b style="color:#be123c;">Ä, Ö, Ü, ß</b>).</p>
+            <div class="alpha-grid">
+              ${lesson.alphabet.map(a => `
+                <div class="alpha-tile ${a.special ? 'special' : ''}" onclick="speakDe('${escapeJs(a.speak)}')">
+                  <div style="font-size:1.35rem; font-weight:900; color:${a.special ? '#be123c' : '#0f172a'};">${a.letter}</div>
+                  <div style="font-size:0.76rem; color:#b45309; font-weight:700;">/${a.sound}/</div>
+                  <div style="font-size:0.84rem; font-weight:700; color:#334155; margin-top:3px;">${a.word}</div>
+                  <div style="font-size:0.74rem; color:#64748b;">${a.meaning}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h3 style="font-size:1.18rem; color:#0f172a; margin-bottom:10px;">🎯 2. 12 Quy tắc Ghép vần Vàng (Đọc chuẩn ngay lần đầu!)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px;">
+              ${lesson.pronunciationRules.map(r => `
+                <div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; background:#f8fafc;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <span style="font-weight:900; font-size:1.05rem; color:#b45309;">${r.pattern}</span>
+                    <span style="background:#0f172a; color:#fff; font-size:0.78rem; font-weight:700; padding:2px 9px; border-radius:999px;">${r.pron}</span>
+                  </div>
+                  <div style="font-size:0.84rem; color:#475569; margin-bottom:8px;">${r.tip}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    ${r.examples.map(ex => {
+                      const cleanDe = ex.split('(')[0].trim();
+                      return `<button class="btn-text-sm" style="font-size:0.78rem; padding:4px 8px;" onclick="speakDe('${escapeJs(cleanDe)}')">🔊 ${ex}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Standard Grammar Points
+      html += (lesson.grammar || []).map((g, gIdx) => `
+        <div class="section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:1.18rem; color:#0f172a;">${g.title}</h3>
+            <span style="background:#fef3c7; color:#92400e; font-size:0.76rem; font-weight:800; padding:3px 10px; border-radius:999px;">${g.level}</span>
+          </div>
+          <p style="margin-top:6px; color:#334155; font-size:0.93rem;"><b>Ý nghĩa:</b> ${g.meaning}</p>
+          <div class="formula-box">📐 Công thức: ${g.formula}</div>
+
+          ${g.table ? `
+            <div style="overflow-x:auto;">
+              <table class="de-table">
+                <thead><tr>${g.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${g.table.rows.map(row => `<tr>${row.map((cell, ci) => `<td style="${ci === 0 ? 'font-weight:700; color:#0f172a;' : ''}">${cell}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <div style="font-size:0.9rem; color:#334155; white-space:pre-line; background:#f8fafc; border-radius:10px; padding:12px 14px; margin:10px 0;">
+            ${g.explanation.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-weight:700; font-size:0.9rem; color:#0f172a; margin-bottom:6px;">✨ Ví dụ chuẩn (bấm 🔊 để nghe):</div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              ${(g.examples || []).map(ex => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; padding:9px 12px;">
+                  <div>
+                    <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">${ex.de}</div>
+                    <div style="font-size:0.84rem; color:#64748b;">${ex.vi}</div>
+                  </div>
+                  <button class="btn-audio" onclick="speakDe('${escapeJs(ex.de)}')" title="Nghe phát âm">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${g.exercises && g.exercises.length ? `
+            <div style="margin-top:16px; border-top:1.5px dashed #e2e8f0; padding-top:14px;">
+              <div style="font-weight:800; color:#b45309; font-size:0.94rem; margin-bottom:6px;">✍️ Thực hành nhanh:</div>
+              ${renderUmlautBar('gExInput_' + g.id + '_0')}
+              <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+                ${g.exercises.map((ex, eIdx) => {
+                  const inpId = `gExInput_${g.id}_${eIdx}`;
+                  const fbId = `gExFb_${g.id}_${eIdx}`;
+                  return `
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
+                      <div style="font-size:0.92rem; font-weight:700; color:#0f172a; margin-bottom:7px;">${eIdx + 1}. ${ex.prompt}</div>
+                      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input id="${inpId}" type="text" placeholder="Gõ đáp án..."
+                          onfocus="state.lastFocusedInputId='${inpId}'"
+                          onkeydown="if(event.key==='Enter') checkGrammarExercise('${inpId}', '${fbId}', '${escapeJs(ex.answer)}')"
+                          style="flex:1; min-width:180px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.92rem; font-family:inherit;" />
+                        <button class="btn-action" style="padding:7px 14px;" onclick="checkGrammarExercise('${inpId}', '${fbId}', '${escapeJs(ex.answer)}')">Kiểm tra</button>
+                        <button class="btn-text-sm" onclick="document.getElementById('${fbId}').innerHTML='<span style=color:#0369a1>💡 Gợi ý: ${escapeJs(ex.hint)}</span>'">💡 Gợi ý</button>
+                      </div>
+                      <div id="${fbId}" style="margin-top:6px; font-size:0.86rem; font-weight:700;"></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      panel.innerHTML = html;
+      // Make umlaut keys target the last focused input if user focused another box
+      panel.querySelectorAll('.umlaut-key').forEach(btn => {
+        const ch = btn.textContent;
+        btn.onclick = () => {
+          const targetId = state.lastFocusedInputId || btn.parentElement.nextElementSibling?.querySelector('input')?.id;
+          if (targetId) insertGermanChar(targetId, ch);
+        };
+      });
+    }
+
+    function checkGrammarExercise(inpId, fbId, expected) {
+      const inp = document.getElementById(inpId);
+      const fb = document.getElementById(fbId);
+      if (!inp || !fb) return;
+      const val = inp.value.trim();
+      const ok = val.toLowerCase() === expected.toLowerCase();
+      if (ok) {
+        fb.innerHTML = `<span style="color:#15803d;">✅ Chính xác! Đáp án chuẩn: <b>${escapeHtml(expected)}</b></span> <button class="btn-audio" style="width:22px;height:22px;font-size:0.68rem;" onclick="speakDe('${escapeJs(expected)}')">🔊</button>`;
+        inp.style.borderColor = '#16a34a';
+      } else {
+        fb.innerHTML = `<span style="color:#dc2626;">❌ Chưa đúng. Đáp án chuẩn: <b>${escapeHtml(expected)}</b></span>`;
+        inp.style.borderColor = '#ef4444';
+      }
+    }
+
+    /* ==================== TAB 2: VOCABULARY + FLASHCARD + QUIZ ==================== */
+    function renderVocabularyTab(panel, lesson) {
+      const words = getLessonWords(lesson);
+      const knownCount = words.filter(w => !!state.knownWords[lesson.id + '::' + w.de]).length;
+
+      let html = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1.5px solid #f1f5f9; padding-bottom:14px; margin-bottom:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-pill ${state.vocabMode === 'list' ? 'active' : ''}" onclick="state.vocabMode='list'; renderLessonView();">📋 Bảng từ (${words.length})</button>
+            <button class="btn-pill ${state.vocabMode === 'flashcard' ? 'active' : ''}" onclick="state.vocabMode='flashcard'; renderLessonView();">🎴 Flashcard 2 chiều</button>
+            <button class="btn-pill ${state.vocabMode === 'quiz' ? 'active' : ''}" onclick="state.vocabMode='quiz'; generateLessonQuiz(null); renderLessonView();">🎯 Kiểm tra Từ vựng</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:800; color:#15803d; background:#dcfce7; padding:5px 12px; border-radius:999px;">✅ Đã thuộc: ${knownCount}/${words.length}</span>
+        </div>
+        <div id="vocabModeContainer"></div>
+      `;
+      panel.innerHTML = html;
+      const box = document.getElementById('vocabModeContainer');
+
+      if (state.vocabMode === 'list') renderVocabListMode(box, lesson);
+      else if (state.vocabMode === 'flashcard') renderVocabFlashcardMode(box, lesson, words);
+      else if (state.vocabMode === 'quiz') renderVocabQuizMode(box, lesson, words);
+    }
+
+    function renderVocabListMode(box, lesson) {
+      const q = (state.vocabSearch || '').trim().toLowerCase();
+      let html = `
+        <div style="margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input id="vocabSearchInput" type="text" value="${escapeHtml(state.vocabSearch)}"
+            placeholder="🔍 Tìm từ tiếng Đức, nghĩa Việt, nghĩa Anh..."
+            oninput="state.vocabSearch=this.value; renderVocabListMode(document.getElementById('vocabModeContainer'), getCurrentLesson()); const el=document.getElementById('vocabSearchInput'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}"
+            style="flex:1; min-width:220px; padding:9px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:0.9rem; font-family:inherit;" />
+        </div>
+      `;
+
+      (lesson.vocabulary || []).forEach(cat => {
+        const list = (cat.words || []).filter(w => !q || w.de.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q) || (w.en && w.en.toLowerCase().includes(q)));
+        if (!list.length) return;
+        html += `
+          <h4 style="font-size:1rem; color:#0f172a; margin:16px 0 10px; padding-left:10px; border-left:4px solid #f59e0b;">${cat.category} (${list.length})</h4>
+          <div class="vocab-grid">
+            ${list.map(w => {
+              const key = lesson.id + '::' + w.de;
+              const isKnown = !!state.knownWords[key];
+              const fullSpeak = (w.article ? w.article + ' ' : '') + w.de;
+              return `
+                <div class="vocab-card ${isKnown ? 'is-known' : ''}">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        ${w.article ? `<span class="art-badge ${getArticleClass(w.article)}">${w.article}</span>` : ''}
+                        <span style="font-size:1.15rem; font-weight:800; color:#0f172a;">${w.de}</span>
+                        <button class="btn-audio" onclick="speakDe('${escapeJs(fullSpeak)}')" title="Phát âm">🔊</button>
+                      </div>
+                      ${w.plural ? `<div style="font-size:0.78rem; color:#7e22ce; font-weight:700; margin-top:2px;">Số nhiều: ${w.plural}</div>` : ''}
+                      <div style="font-size:0.94rem; font-weight:700; color:#b45309; margin-top:3px;">${w.vi}</div>
+                      <div style="font-size:0.8rem; color:#64748b;"><i>${w.en || ''}</i> ${w.pron ? `· <span style="color:#0369a1;">${w.pron}</span>` : ''}</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
+                      <button class="btn-text-sm" style="font-size:0.74rem; padding:3px 8px; ${isKnown ? 'background:#16a34a; color:#fff; border-color:#16a34a;' : ''}"
+                        onclick="toggleKnownWord('${escapeJs(key)}')">${isKnown ? '✅ Thuộc' : '⬜ Học'}</button>
+                      <button class="btn-text-sm" style="font-size:0.74rem; padding:3px 8px;"
+                        onclick="quickSaveWord('${escapeJs(fullSpeak)} — ${escapeJs(w.vi)}', 'Lektion ${lesson.id}')">⭐ Lưu</button>
+                    </div>
+                  </div>
+                  ${w.note ? `<div style="background:#fefce8; border:1px solid #fde68a; border-radius:8px; padding:7px 10px; font-size:0.8rem; color:#854d0e;">💡 ${w.note}</div>` : ''}
+                  <div style="border-top:1px dashed #e2e8f0; padding-top:8px; display:flex; flex-direction:column; gap:6px;">
+                    ${(w.examples || []).map((ex, i) => `
+                      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; background:#f8fafc; border-radius:7px; padding:6px 9px; font-size:0.82rem;">
+                        <div>
+                          <div style="font-weight:700; color:#1e293b;">${i + 1}. ${ex.de}</div>
+                          <div style="color:#64748b;">${ex.vi}</div>
+                        </div>
+                        <button class="btn-audio" style="width:22px;height:22px;font-size:0.65rem;" onclick="speakDe('${escapeJs(ex.de)}')">🔊</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    function toggleKnownWord(key) {
+      state.knownWords[key] = !state.knownWords[key];
+      saveKnownWords();
+      renderLessonView();
+    }
+
+    function renderVocabFlashcardMode(box, lesson, allWords) {
+      let list = state.fcOrder
+        ? state.fcOrder.map(d => allWords.find(w => w.de === d)).filter(Boolean)
+        : [...allWords];
+      if (state.fcOnlyUnlearned) {
+        list = list.filter(w => !state.knownWords[lesson.id + '::' + w.de]);
+      }
+      if (!list.length) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:36px; background:#f0fdf4; border:1px solid #86efac; border-radius:14px;">
+            <div style="font-size:2.4rem;">🎉</div>
+            <h3 style="color:#15803d; margin:8px 0;">Tuyệt vời! Bạn đã thuộc hết từ vựng bài này!</h3>
+            <button class="btn-action" onclick="state.fcOnlyUnlearned=false; state.fcIndex=0; renderLessonView();">🔄 Xem lại toàn bộ thẻ</button>
+          </div>
+        `;
+        return;
+      }
+      if (state.fcIndex >= list.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+      const card = list[state.fcIndex];
+      const key = lesson.id + '::' + card.de;
+      const isKnown = !!state.knownWords[key];
+      const fullDe = (card.article ? card.article + ' ' : '') + card.de;
+
+      box.innerHTML = `
+        <div class="fc-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <span style="font-weight:800; color:#334155;">Thẻ ${state.fcIndex + 1} / ${list.length}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-text-sm" onclick="state.fcReverse=!state.fcReverse; state.fcFlipped=false; renderLessonView();">🔄 ${state.fcReverse ? 'Việt ➔ Đức' : 'Đức ➔ Việt'}</button>
+              <button class="btn-text-sm" onclick="shuffleLessonFc()">🔀 Trộn thẻ</button>
+              <button class="btn-text-sm" style="${state.fcOnlyUnlearned ? 'background:#0f172a; color:#fff;' : ''}" onclick="state.fcOnlyUnlearned=!state.fcOnlyUnlearned; state.fcIndex=0; state.fcFlipped=false; renderLessonView();">📌 Lọc chưa thuộc</button>
+            </div>
+          </div>
+
+          <div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped; renderLessonView();">
+            ${!state.fcFlipped ? `
+              ${!state.fcReverse && card.article ? `<span class="art-badge ${getArticleClass(card.article)}" style="font-size:0.9rem; margin-bottom:10px;">${card.article}</span>` : ''}
+              <div style="font-size:${state.fcReverse ? '1.45rem' : '2rem'}; font-weight:900; color:#0f172a;">${state.fcReverse ? card.vi : card.de}</div>
+              <div style="font-size:0.86rem; color:#64748b; margin-top:8px;">${state.fcReverse ? `(${card.en || ''}) · Bấm để lật` : `${card.pron || ''} · Bấm để xem nghĩa`}</div>
+              ${!state.fcReverse ? `<button class="btn-action" style="margin-top:14px; padding:6px 14px;" onclick="event.stopPropagation(); speakDe('${escapeJs(fullDe)}')">🔊 Nghe phát âm</button>` : ''}
+            ` : `
+              ${card.article ? `<span class="art-badge ${getArticleClass(card.article)}" style="margin-bottom:8px;">${card.article} ${card.plural ? '· ' + card.plural : ''}</span>` : ''}
+              <div style="font-size:1.55rem; font-weight:900; color:#15803d;">
+                ${state.fcReverse ? fullDe : card.vi}
+                <button class="btn-audio" style="margin-left:6px; vertical-align:middle;" onclick="event.stopPropagation(); speakDe('${escapeJs(fullDe)}')">🔊</button>
+              </div>
+              <div style="font-size:0.86rem; color:#475569; margin-top:4px;"><i>${card.en || ''}</i></div>
+              ${card.examples && card.examples[0] ? `
+                <div style="margin-top:12px; background:#fff; border:1px solid #bbf7d0; border-radius:10px; padding:9px 12px; text-align:left; width:100%; font-size:0.86rem;">
+                  <div style="display:flex; justify-content:space-between; gap:8px;">
+                    <div><b>💬 ${card.examples[0].de}</b><div style="color:#64748b; font-size:0.8rem;">${card.examples[0].vi}</div></div>
+                    <button class="btn-audio" style="width:24px;height:24px;font-size:0.7rem;" onclick="event.stopPropagation(); speakDe('${escapeJs(card.examples[0].de)}')">🔊</button>
+                  </div>
+                </div>
+              ` : ''}
+            `}
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn-text-sm" style="padding:9px 16px;" onclick="state.fcIndex--; state.fcFlipped=false; renderLessonView();">⬅️ Trước</button>
+            <button class="btn-action" style="background:${isKnown ? '#64748b' : '#16a34a'};" onclick="state.knownWords['${escapeJs(key)}']=!state.knownWords['${escapeJs(key)}']; saveKnownWords(); if(!state.fcOnlyUnlearned) state.fcIndex++; state.fcFlipped=false; renderLessonView();">
+              ${isKnown ? '↩️ Chưa thuộc' : '✅ Đã thuộc & Tiếp'}
+            </button>
+            <button class="btn-text-sm" style="padding:9px 16px;" onclick="state.fcIndex++; state.fcFlipped=false; renderLessonView();">Tiếp ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function shuffleLessonFc() {
+      const words = getLessonWords(getCurrentLesson());
+      const arr = words.map(w => w.de).sort(() => Math.random() - 0.5);
+      state.fcOrder = arr;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderLessonView();
+      showToast('🔀 Đã trộn ngẫu nhiên thứ tự thẻ!');
+    }
+
+    function generateLessonQuiz(onlyDes) {
+      const lesson = getCurrentLesson();
+      const all = getLessonWords(lesson);
+      let pool = onlyDes ? all.filter(w => onlyDes.includes(w.de)) : [...all];
+      pool.sort(() => Math.random() - 0.5);
+      const modes = ['de2vi', 'vi2de', 'listen'];
+
+      state.quizQuestions = pool.map((w, idx) => {
+        const qType = state.quizType === 'mixed' ? modes[idx % modes.length] : state.quizType;
+        const distractors = all.filter(x => x.de !== w.de).sort(() => Math.random() - 0.5).slice(0, 3);
+        const choices = [w, ...distractors].sort(() => Math.random() - 0.5);
+        const correct = choices.findIndex(x => x.de === w.de);
+        const fullDe = (w.article ? w.article + ' ' : '') + w.de;
+
+        let badge = '', prompt = '', options = [];
+        if (qType === 'de2vi') {
+          badge = 'Đức ➔ Việt';
+          prompt = `"${fullDe}" có nghĩa là gì?`;
+          options = choices.map(c => `${c.vi} (${c.en || ''})`);
+        } else if (qType === 'vi2de') {
+          badge = 'Việt ➔ Đức';
+          prompt = `"${w.vi}" trong tiếng Đức là gì?`;
+          options = choices.map(c => (c.article ? c.article + ' ' : '') + c.de);
+        } else {
+          badge = '🎧 Nghe ➔ Chọn';
+          prompt = 'Bấm nút 🔊 nghe phát âm và chọn từ đúng:';
+          options = choices.map(c => `${(c.article ? c.article + ' ' : '') + c.de} — ${c.vi}`);
+        }
+        return { id: `q_${idx}_${w.de}`, wordDe: w.de, fullDe, wordVi: w.vi, qType, badge, prompt, options, correct };
+      });
+      state.quizAnswers = {};
+    }
+
+    function renderVocabQuizMode(box, lesson) {
+      if (!state.quizQuestions.length) generateLessonQuiz(null);
+      const qs = state.quizQuestions;
+      const ansCount = qs.filter(q => state.quizAnswers[q.id] !== undefined).length;
+      const rightCount = qs.filter(q => state.quizAnswers[q.id] === q.correct).length;
+      const wrongCount = ansCount - rightCount;
+      const nums = ['①', '②', '③', '④'];
+
+      const types = [
+        { id: 'mixed', label: '🎲 Hỗn hợp' },
+        { id: 'de2vi', label: '🇩🇪 Đức ➔ Việt' },
+        { id: 'vi2de', label: '🇻🇳 Việt ➔ Đức' },
+        { id: 'listen', label: '🎧 Nghe chọn' }
+      ];
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:#f8fafc; padding:10px 14px; border-radius:10px; border:1px solid #e2e8f0;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${types.map(tp => `<button class="btn-text-sm" style="${state.quizType === tp.id ? 'background:#0f172a; color:#fff; border-color:#0f172a;' : ''}" onclick="state.quizType='${tp.id}'; generateLessonQuiz(null); renderLessonView();">${tp.label}</button>`).join('')}
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-weight:800; color:#15803d; font-size:0.88rem;">✅ ${rightCount}/${qs.length}</span>
+            ${wrongCount > 0 ? `<button class="btn-action" style="background:#f59e0b; padding:5px 12px; font-size:0.82rem;" onclick="retryWrongLessonQuiz()">🔥 Làm lại sai (${wrongCount})</button>` : ''}
+            <button class="btn-text-sm" onclick="generateLessonQuiz(null); renderLessonView();">🔀 Đề mới</button>
+          </div>
+        </div>
+
+        ${qs.map((q, idx) => {
+          const chosen = state.quizAnswers[q.id];
+          const done = chosen !== undefined;
+          return `
+            <div class="section-card" style="padding:14px 16px; ${done ? (chosen === q.correct ? 'border-color:#22c55e; background:#f0fdf4;' : 'border-color:#ef4444; background:#fef2f2;') : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="background:#0f172a; color:#fff; font-size:0.76rem; font-weight:800; padding:2px 9px; border-radius:999px;">Câu ${idx + 1} · ${q.badge}</span>
+                ${q.qType !== 'vi2de' ? `<button class="btn-action" style="padding:4px 12px; font-size:0.8rem;" onclick="speakDe('${escapeJs(q.fullDe)}')">🔊 Nghe</button>` : ''}
+              </div>
+              <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">${q.prompt}</div>
+              ${q.options.map((opt, oi) => {
+                let cls = 'opt-btn';
+                if (done) {
+                  if (oi === q.correct) cls += ' correct';
+                  else if (oi === chosen) cls += ' wrong';
+                }
+                return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="state.quizAnswers['${escapeJs(q.id)}']=${oi}; renderLessonView();"><b>${nums[oi]}</b><span>${opt}</span></button>`;
+              }).join('')}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function retryWrongLessonQuiz() {
+      const wrongs = state.quizQuestions.filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.correct).map(q => q.wordDe);
+      if (!wrongs.length) return;
+      generateLessonQuiz(wrongs);
+      renderLessonView();
+    }
+
+    /* ==================== TAB 3: DIALOGUE ==================== */
+    function renderDialogueTab(panel, lesson) {
+      const list = lesson.dialogues || [];
+      if (!list.length) { panel.innerHTML = '<p>Chưa có hội thoại cho bài này.</p>'; return; }
+      if (state.dialogueIdx >= list.length) state.dialogueIdx = 0;
+      const d = list[state.dialogueIdx];
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${list.map((item, i) => `<button class="btn-pill ${i === state.dialogueIdx ? 'active' : ''}" onclick="state.dialogueIdx=${i}; renderLessonView();">🎧 Hội thoại ${i + 1}</button>`).join('')}
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-action" onclick="speakDialogueSequence(getCurrentLesson().dialogues[${state.dialogueIdx}].lines)">▶ Nghe cả hội thoại</button>
+            <button class="btn-text-sm" onclick="stopSpeaking()">⏹ Dừng</button>
+            <button class="btn-text-sm" onclick="state.showDialogueVi=!state.showDialogueVi; renderLessonView();">${state.showDialogueVi ? '🙈 Ẩn dịch' : '🇻🇳 Hiện dịch'}</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3 style="font-size:1.12rem; color:#0f172a;">${d.title}</h3>
+          <p style="font-size:0.86rem; color:#64748b; margin:4px 0 14px;">${d.context}</p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${d.lines.map((line, i) => `
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; background:${i % 2 === 0 ? '#f8fafc' : '#fffbeb'}; border:1px solid #e2e8f0; border-radius:10px; padding:11px 14px;">
+                <div>
+                  <span style="font-weight:800; color:#b45309; margin-right:6px;">${line.speaker}:</span>
+                  <span style="font-weight:700; color:#0f172a; font-size:0.98rem;">${line.de}</span>
+                  ${state.showDialogueVi ? `<div style="font-size:0.85rem; color:#64748b; margin-top:3px;">${line.vi}</div>` : ''}
+                </div>
+                <button class="btn-audio" onclick="speakDe('${escapeJs(line.de)}')">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${(d.questions || []).length ? `
+          <div class="section-card" style="background:#f8fafc;">
+            <h4 style="margin-bottom:10px; color:#0f172a;">📝 Câu hỏi kiểm tra nghe hiểu:</h4>
+            ${d.questions.map((q, qi) => `
+              <div style="margin-bottom:14px;">
+                <div style="font-weight:700; margin-bottom:8px;">${qi + 1}. ${q.q}</div>
+                ${q.options.map((opt, oi) => `
+                  <button class="opt-btn" id="dlgQ_${qi}_${oi}" onclick="gradeSimpleQuiz('dlgQ_${qi}', ${oi}, ${q.correct}, 'dlgFb_${qi}', '${escapeJs(q.explanation)}', ${q.options.length})">
+                    <b>${['①','②','③','④'][oi]}</b><span>${opt}</span>
+                  </button>
+                `).join('')}
+                <div id="dlgFb_${qi}" style="font-size:0.86rem; margin-top:6px;"></div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function gradeSimpleQuiz(prefix, chosen, correct, fbId, explanation, total) {
+      for (let i = 0; i < total; i++) {
+        const b = document.getElementById(`${prefix}_${i}`);
+        if (!b) continue;
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        else if (i === chosen) b.classList.add('wrong');
+      }
+      const fb = document.getElementById(fbId);
+      if (fb) {
+        const ok = chosen === correct;
+        fb.innerHTML = `<div style="padding:9px 12px; border-radius:8px; background:${ok ? '#dcfce7' : '#fee2e2'}; color:${ok ? '#15803d' : '#991b1b'};"><b>${ok ? '✅ Chính xác!' : '❌ Chưa đúng!'}</b> ${explanation}</div>`;
+      }
+    }
+
+    /* ==================== TAB 4: SPEAKING ==================== */
+    function renderSpeakingTab(panel, lesson) {
+      panel.innerHTML = `
+        <h3 style="font-size:1.18rem; margin-bottom:6px;">🗣️ Mẫu câu Giao tiếp trọng tâm (Redemittel)</h3>
+        <p style="font-size:0.88rem; color:#64748b; margin-bottom:16px;">Bấm 🔊 để nghe người bản xứ đọc và nhại theo (Shadowing) ít nhất 3 lần mỗi mẫu câu!</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${(lesson.speaking || []).map(s => `
+            <div class="section-card" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <span style="background:#fef3c7; color:#92400e; font-size:0.78rem; font-weight:800; padding:3px 10px; border-radius:999px;">${s.situation}</span>
+                <div style="font-size:1.06rem; font-weight:800; color:#0f172a; margin-top:8px;">${s.de}</div>
+                <div style="font-size:0.88rem; color:#64748b; margin-top:2px;">🇻🇳 ${s.vi}</div>
+              </div>
+              <button class="btn-audio" style="width:36px;height:36px;font-size:1rem;" onclick="speakDe('${escapeJs(s.de)}')">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 5: READING ==================== */
+    function renderReadingTab(panel, lesson) {
+      const r = lesson.reading;
+      if (!r) { panel.innerHTML = '<p>Chưa có bài đọc.</p>'; return; }
+      panel.innerHTML = `
+        <div class="section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 style="font-size:1.15rem; color:#0f172a;">📖 ${r.title}</h3>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action" onclick="speakDe('${escapeJs(r.textDe)}')">🔊 Nghe cả bài đọc</button>
+              <button class="btn-text-sm" onclick="state.showReadingVi=!state.showReadingVi; renderLessonView();">${state.showReadingVi ? '🙈 Ẩn dịch' : '🇻🇳 Xem bản dịch'}</button>
+            </div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:16px 18px; font-size:1.02rem; line-height:1.85; color:#0f172a;">
+            ${r.textDe}
+          </div>
+          ${state.showReadingVi ? `
+            <div style="margin-top:12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:14px 16px; font-size:0.92rem; color:#1e3a8a;">
+              <b>🇻🇳 Bản dịch tiếng Việt:</b><br/>${r.textVi}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="section-card" style="background:#f8fafc;">
+          <h4 style="margin-bottom:10px;">🎯 Kiểm tra Đọc hiểu:</h4>
+          ${(r.questions || []).map((q, qi) => `
+            <div style="margin-bottom:14px;">
+              <div style="font-weight:700; margin-bottom:8px;">${qi + 1}. ${q.q}</div>
+              ${q.options.map((opt, oi) => `
+                <button class="opt-btn" id="rdQ_${qi}_${oi}" onclick="gradeSimpleQuiz('rdQ_${qi}', ${oi}, ${q.correct}, 'rdFb_${qi}', '${escapeJs(q.explanation)}', ${q.options.length})">
+                  <b>${['①','②','③','④'][oi]}</b><span>${opt}</span>
+                </button>
+              `).join('')}
+              <div id="rdFb_${qi}" style="font-size:0.86rem; margin-top:6px;"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 6: WRITING ==================== */
+    function renderWritingTab(panel, lesson) {
+      const w = lesson.writing;
+      if (!w) { panel.innerHTML = '<p>Chưa có bài tập viết.</p>'; return; }
+      panel.innerHTML = `
+        <div class="section-card">
+          <h3 style="font-size:1.15rem; margin-bottom:8px;">✍️ ${w.title}</h3>
+          <p style="font-size:0.9rem; color:#475569; margin-bottom:10px;">${w.prompt}</p>
+          ${renderUmlautBar('writingFreeArea')}
+          <textarea id="writingFreeArea" rows="4" placeholder="Tự viết đoạn văn tiếng Đức của bạn vào đây..."
+            style="width:100%; padding:12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:0.98rem; font-family:inherit; margin-top:6px;"></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn-action" onclick="speakDe(document.getElementById('writingFreeArea').value)">🔊 Nghe lại bài mình viết</button>
+            <button class="btn-text-sm" onclick="const m=document.getElementById('writingModelBox'); m.style.display=m.style.display==='none'?'block':'none';">👁️ Xem bài mẫu</button>
+          </div>
+          <div id="writingModelBox" style="display:none; margin-top:12px; background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:#15803d; margin-bottom:4px;">📌 Bài mẫu tham khảo:</div>
+                <div style="white-space:pre-line; font-weight:700; color:#0f172a;">${w.modelDe}</div>
+                <div style="white-space:pre-line; font-size:0.85rem; color:#475569; margin-top:6px;">${w.modelVi}</div>
+              </div>
+              <button class="btn-audio" onclick="speakDe('${escapeJs(w.modelDe)}')">🔊</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" style="background:#f8fafc;">
+          <h4 style="margin-bottom:8px;">🧩 Bài tập điền từ (tự chấm điểm):</h4>
+          ${renderUmlautBar('wrFill_0')}
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+            ${(w.fillExercises || []).map((ex, idx) => `
+              <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
+                <div style="font-weight:700; margin-bottom:7px;">${idx + 1}. ${ex.prompt}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input id="wrFill_${idx}" type="text" placeholder="Gõ đáp án..."
+                    onfocus="state.lastFocusedInputId='wrFill_${idx}'"
+                    onkeydown="if(event.key==='Enter') checkWritingFill(${idx})"
+                    style="flex:1; min-width:180px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-family:inherit;" />
+                  <button class="btn-action" style="padding:7px 14px;" onclick="checkWritingFill(${idx})">Kiểm tra</button>
+                  <button class="btn-text-sm" onclick="document.getElementById('wrFillFb_${idx}').innerHTML='<span style=color:#0369a1>💡 ${escapeJs(ex.hint)}</span>'">💡 Gợi ý</button>
+                </div>
+                <div id="wrFillFb_${idx}" style="margin-top:6px; font-size:0.86rem; font-weight:700;"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      panel.querySelectorAll('.section-card:last-child .umlaut-key').forEach(btn => {
+        const ch = btn.textContent;
+        btn.onclick = () => insertGermanChar(state.lastFocusedInputId || 'wrFill_0', ch);
+      });
+    }
+
+    function checkWritingFill(idx) {
+      const ex = (getCurrentLesson().writing.fillExercises || [])[idx];
+      const inp = document.getElementById('wrFill_' + idx);
+      const fb = document.getElementById('wrFillFb_' + idx);
+      if (!ex || !inp || !fb) return;
+      const val = inp.value.trim().toLowerCase();
+      const ok = ex.accepted.some(a => a.toLowerCase() === val);
+      fb.innerHTML = ok
+        ? `<span style="color:#15803d;">✅ Chính xác! (${ex.accepted[0]})</span>`
+        : `<span style="color:#dc2626;">❌ Chưa đúng — Đáp án chuẩn: <b>${ex.accepted[0]}</b></span>`;
+    }
+
+    /* ==================== VIEW 2: DER / DIE / DAS GAME ==================== */
+    function initGenderGame() {
+      const nouns = getAllNounsWithArticle().sort(() => Math.random() - 0.5);
+      state.genderGame = {
+        ...state.genderGame,
+        pool: nouns,
+        index: 0,
+        score: 0,
+        total: 0,
+        streak: 0,
+        answered: null
+      };
+    }
+
+    function renderGenderGame() {
+      const box = document.getElementById('genderGameView');
+      if (!state.genderGame.pool.length) initGenderGame();
+      const g = state.genderGame;
+      if (g.index >= g.pool.length) g.index = 0;
+      const word = g.pool[g.index];
+
+      box.innerHTML = `
+        <div class="hero-banner" style="background:linear-gradient(135deg, #eff6ff 0%, #ffe4e6 50%, #dcfce7 100%); border-color:#93c5fd;">
+          <span class="hero-badge" style="background:#1d4ed8;">MINI-GAME PHẢN XẠ GIỐNG DANH TỪ</span>
+          <h1><span>🎨 Luyện nhanh: der · die · das</span></h1>
+          <p>Học danh từ tiếng Đức bắt buộc phải nhớ giống! Chọn đúng mạo từ cho từng danh từ trong giáo trình Menschen A1.1.</p>
+        </div>
+
+        <div class="content-panel" style="max-width:640px; margin:0 auto; text-align:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+            <span style="font-weight:800; color:#334155;">Điểm: <span style="color:#15803d;">${g.score}/${g.total}</span></span>
+            <span style="font-weight:800; color:#ea580c;">🔥 Chuỗi đúng: ${g.streak} (Kỷ lục: ${g.bestStreak})</span>
+            <button class="btn-text-sm" onclick="initGenderGame(); renderGenderGame();">🔀 Chơi lại</button>
+          </div>
+
+          <span style="background:#f1f5f9; color:#475569; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:999px;">Lektion ${word.lessonId} · ${word.en}</span>
+          <div style="font-size:2.4rem; font-weight:900; color:#0f172a; margin:14px 0 6px;">${word.de}</div>
+          <div style="font-size:1.05rem; color:#64748b; font-weight:600;">${word.vi}</div>
+          <button class="btn-text-sm" style="margin-top:10px;" onclick="speakDe('${escapeJs(word.de)}')">🔊 Nghe danh từ</button>
+
+          <div class="gender-btn-row">
+            <button class="gender-choice btn-der" ${g.answered ? 'disabled' : ''} onclick="answerGenderGame('der')">🔵 der</button>
+            <button class="gender-choice btn-die" ${g.answered ? 'disabled' : ''} onclick="answerGenderGame('die')">🔴 die</button>
+            <button class="gender-choice btn-das" ${g.answered ? 'disabled' : ''} onclick="answerGenderGame('das')">🟢 das</button>
+          </div>
+
+          ${g.answered ? `
+            <div style="margin-top:18px; padding:14px 16px; border-radius:12px; background:${g.answered === word.article ? '#dcfce7' : '#fee2e2'}; border:1px solid ${g.answered === word.article ? '#86efac' : '#fca5a5'}; color:${g.answered === word.article ? '#15803d' : '#991b1b'};">
+              <div style="font-size:1.08rem; font-weight:800;">
+                ${g.answered === word.article ? '✅ Chính xác!' : '❌ Chưa đúng!'}
+                <span class="art-badge ${getArticleClass(word.article)}" style="margin-left:6px; font-size:0.95rem;">${word.article} ${word.de}</span>
+                <button class="btn-audio" style="margin-left:6px; vertical-align:middle;" onclick="speakDe('${escapeJs(word.article + ' ' + word.de)}')">🔊</button>
+              </div>
+              ${word.plural ? `<div style="font-size:0.86rem; margin-top:4px; color:#334155;">Số nhiều: <b>${word.plural}</b></div>` : ''}
+              ${word.note ? `<div style="font-size:0.84rem; margin-top:4px; color:#475569;">💡 ${word.note}</div>` : ''}
+              <button class="btn-action" style="margin-top:12px; background:#0f172a;" onclick="nextGenderGameCard()">Từ tiếp theo ➡️</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function answerGenderGame(choice) {
+      const g = state.genderGame;
+      const word = g.pool[g.index];
+      g.answered = choice;
+      g.total++;
+      if (choice === word.article) {
+        g.score++;
+        g.streak++;
+        if (g.streak > g.bestStreak) {
+          g.bestStreak = g.streak;
+          localStorage.setItem('german_gender_best_streak', String(g.bestStreak));
+        }
+        speakDe(word.article + ' ' + word.de);
+      } else {
+        g.streak = 0;
+      }
+      renderGenderGame();
+    }
+
+    function nextGenderGameCard() {
+      state.genderGame.index++;
+      if (state.genderGame.index >= state.genderGame.pool.length) {
+        state.genderGame.pool.sort(() => Math.random() - 0.5);
+        state.genderGame.index = 0;
+      }
+      state.genderGame.answered = null;
+      renderGenderGame();
+    }
+
+    /* ==================== VIEW 3: ALL GRAMMAR COMPENDIUM ==================== */
+    function renderAllGrammarView(searchVal) {
+      const box = document.getElementById('allGrammarView');
+      const c = getCourse();
+      const q = (searchVal || '').trim().toLowerCase();
+      const lessons = Object.values(c.lessons);
+
+      box.innerHTML = `
+        <div class="hero-banner">
+          <span class="hero-badge">SỔ TỔNG HỢP NGỮ PHÁP · MENSCHEN A1.1</span>
+          <h1><span>📚 Toàn bộ Ngữ pháp đã học</span></h1>
+          <p>Tra cứu nhanh cấu trúc câu, chia động từ và quy tắc tiếng Đức xuyên suốt các bài.</p>
+        </div>
+        <div class="content-panel">
+          <input id="allGrammarSearch" type="text" value="${escapeHtml(searchVal || '')}" placeholder="🔍 Tìm cấu trúc (sein, haben, sprechen, mein, W-Fragen...)"
+            oninput="renderAllGrammarView(this.value); const el=document.getElementById('allGrammarSearch'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}"
+            style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:0.94rem; margin-bottom:18px; font-family:inherit;" />
+          ${lessons.map(l => {
+            const gs = (l.grammar || []).filter(g => !q || g.title.toLowerCase().includes(q) || g.formula.toLowerCase().includes(q) || g.meaning.toLowerCase().includes(q));
+            if (!gs.length) return '';
+            return `
+              <div class="section-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                  <h3 style="color:#b45309;">📘 Lektion ${l.id}: ${l.titleDe} (${l.titleVi})</h3>
+                  <button class="btn-text-sm" onclick="state.lessonId='${l.id}'; state.activeTab='grammar'; switchView('lesson');">Mở bài chi tiết ➔</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${gs.map(g => `
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:10px 14px;">
+                      <div style="font-weight:800; color:#0f172a;">${g.title}</div>
+                      <div style="font-size:0.86rem; color:#92400e; font-weight:700; margin-top:3px;">📐 ${g.formula}</div>
+                      <div style="font-size:0.84rem; color:#64748b; margin-top:2px;">${g.meaning}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* ==================== VIEW 4: NOTES & HIGHLIGHTER ==================== */
+    function initHighlighter() {
+      document.addEventListener('mouseup', () => {
+        const sel = window.getSelection();
+        const txt = sel ? sel.toString().trim() : '';
+        if (txt.length >= 2 && txt.length <= 220 && !sel.anchorNode?.parentElement?.closest('input, textarea, #hlToolbar')) {
+          state.selectedText = txt;
+          const rect = sel.getRangeAt(0).getBoundingClientRect();
+          const tb = document.getElementById('hlToolbar');
+          tb.style.display = 'flex';
+          tb.style.top = Math.max(10, rect.top - 48) + 'px';
+          tb.style.left = Math.min(window.innerWidth - 290, Math.max(10, rect.left)) + 'px';
+        }
+      });
+      document.addEventListener('mousedown', e => {
+        if (!e.target.closest('#hlToolbar')) hideHlToolbar();
+      });
+    }
+
+    function hideHlToolbar() {
+      const tb = document.getElementById('hlToolbar');
+      if (tb) tb.style.display = 'none';
+    }
+
+    function speakSelectedText() {
+      if (state.selectedText) speakDe(state.selectedText);
+    }
+
+    function saveSelectionHighlight(color, noteText = '') {
+      if (!state.selectedText) return;
+      state.highlights.unshift({
+        id: 'hl_' + Date.now(),
+        text: state.selectedText,
+        color,
+        note: noteText,
+        context: state.activeView === 'lesson' ? `Lektion ${state.lessonId}` : state.activeView,
+        date: new Date().toLocaleDateString('vi-VN')
+      });
+      localStorage.setItem('german_user_highlights', JSON.stringify(state.highlights));
+      updateNotesBadge();
+      hideHlToolbar();
+      window.getSelection().removeAllRanges();
+      showToast('⭐ Đã lưu vào Sổ tay Tiếng Đức!');
+    }
+
+    function saveSelectionWithNote() {
+      const n = prompt(`Ghi chú cho "${state.selectedText}":`, '');
+      if (n !== null) saveSelectionHighlight('yellow', n.trim());
+    }
+
+    function quickSaveWord(text, context) {
+      state.highlights.unshift({
+        id: 'hl_' + Date.now(),
+        text,
+        color: 'yellow',
+        note: '',
+        context,
+        date: new Date().toLocaleDateString('vi-VN')
+      });
+      localStorage.setItem('german_user_highlights', JSON.stringify(state.highlights));
+      updateNotesBadge();
+      showToast('⭐ Đã lưu vào Sổ tay!');
+    }
+
+    function renderNotesView() {
+      const box = document.getElementById('myNotesView');
+      const list = state.highlights.filter(h => state.notesFilter === 'all' || h.color === state.notesFilter);
+      box.innerHTML = `
+        <div class="hero-banner" style="background:linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color:#c4b5fd;">
+          <span class="hero-badge" style="background:#7c3aed;">SỔ TAY CÁ NHÂN TIẾNG ĐỨC</span>
+          <h1 style="color:#4c1d95;"><span>📝 Sổ tay & Highlight của tôi (${state.highlights.length})</span></h1>
+          <p style="color:#5b21b6;">Bôi đen bất kỳ từ hoặc câu tiếng Đức nào trên web để lưu nhanh và ôn tập lại tại đây.</p>
+        </div>
+        <div class="content-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-text-sm" onclick="state.notesFilter='all'; renderNotesView();">Tất cả (${state.highlights.length})</button>
+              <button class="btn-text-sm" onclick="state.notesFilter='yellow'; renderNotesView();">🟡 Vàng</button>
+              <button class="btn-text-sm" onclick="state.notesFilter='green'; renderNotesView();">🟢 Xanh</button>
+              <button class="btn-text-sm" onclick="state.notesFilter='pink'; renderNotesView();">🔴 Hồng</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action" style="background:#4f46e5;" onclick="copyAllGermanNotes()">📋 Sao chép tất cả</button>
+              <button class="btn-text-sm" style="color:#dc2626;" onclick="if(confirm('Xóa toàn bộ sổ tay tiếng Đức?')){state.highlights=[]; localStorage.setItem('german_user_highlights','[]'); updateNotesBadge(); renderNotesView();}">🗑️ Xóa hết</button>
+            </div>
+          </div>
+
+          ${!list.length ? `<div style="text-align:center; padding:32px; color:#64748b;">Chưa có mục nào được lưu. Hãy bôi đen chữ hoặc bấm nút ⭐ Lưu trên bất kỳ từ vựng nào!</div>` : list.map(h => `
+            <div class="section-card" style="padding:12px 16px; border-left:5px solid ${h.color === 'green' ? '#22c55e' : (h.color === 'pink' ? '#ec4899' : '#eab308')}; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div style="font-weight:800; font-size:1rem; color:#0f172a;">${escapeHtml(h.text)}</div>
+                ${h.note ? `<div style="font-size:0.88rem; color:#475569; margin-top:4px;">📝 ${escapeHtml(h.note)}</div>` : ''}
+                <div style="font-size:0.76rem; color:#94a3b8; margin-top:4px;">${h.context} · ${h.date}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-audio" onclick="speakDe('${escapeJs(h.text.split('—')[0])}')">🔊</button>
+                <button class="btn-text-sm" style="color:#dc2626;" onclick="state.highlights=state.highlights.filter(x=>x.id!=='${h.id}'); localStorage.setItem('german_user_highlights', JSON.stringify(state.highlights)); updateNotesBadge(); renderNotesView();">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function copyAllGermanNotes() {
+      const txt = state.highlights.map((h, i) => `${i + 1}. ${h.text}${h.note ? ' — ' + h.note : ''} (${h.context})`).join('\n');
+      navigator.clipboard.writeText(txt || '').then(() => showToast('📋 Đã sao chép sổ tay vào clipboard!'));
+    }
+
+    /* ==================== STARTUP ==================== */
+    document.getElementById('btnNavCourse').onclick = () => switchView('lesson');
+    document.getElementById('btnNavGenderGame').onclick = () => switchView('gender-game');
+    document.getElementById('btnNavAllGrammar').onclick = () => switchView('all-grammar');
+    document.getElementById('btnNavNotes').onclick = () => switchView('notes');
+
+    initHighlighter();
+    updateNotesBadge();
+    initURL();
+    switchView(state.activeView);
+  </script>
+</body>
+</html>
